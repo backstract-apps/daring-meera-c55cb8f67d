@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: daring-meera-c55cb8f67d-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-db7896-coll-f7ac07eae6c14c07b3d410f093a0575b/ # e.g. /infallible-naveen-... daring-meera-c55cb8f67d/
+  scaleTargetRef:
+    name: daring-meera-c55cb8f67d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: daring-meera-c55cb8f67d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
